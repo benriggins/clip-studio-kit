@@ -399,7 +399,7 @@ Footage cut to a song: beat-perfect impacts, speed ramps, smooth slow motion, ca
    song from the app's own library that they add when posting (`beats.py --grid`). **Never download or rip a commercial
    song.**
 3. `tools/hype.py scan <project> <clips…>` finds the moments. Look at `moments.jpg`, fix `moments.json`.
-4. `tools/hype.py plan <project> <name> --song <song> --look <look> --title "…"` writes `hype.json`, a full first cut.
+4. `tools/hype.py plan <project> <name> --song <song> --look <look> --title "…" --title "…"` writes `hype.json`, a full first cut.
    `hype.py looks` lists the looks. Add `--like <reference>` to follow a reference's pace (§4.11).
 5. `tools/hype.py frames <hype.json> <seconds…>`, look, edit `hype.json`, look again. This is where it gets good.
 6. `tools/hype.py render <hype.json> --draft`, then `tools/hype.py check <hype.json>`: are the cuts on the beat, is anything

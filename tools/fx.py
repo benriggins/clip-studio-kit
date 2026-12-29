@@ -69,6 +69,16 @@ MOVES = {
 
 
 # ---------------------------------------------------------------- pixels
+def burst(img, k):
+    """A flash like a real one: light floods the bright parts first, so blacks stay black instead of turning to fog."""
+    if k < .01:
+        return img
+    x = img.astype(np.float32)
+    lift = np.clip(x.max(2, keepdims=True) / 70, 0, 1)     # deep shadows get less, so their noise isn't blown up
+    x = x * (1 + 4.5 * k * lift) + 255 * .8 * k ** 3 + 24 * k
+    return np.clip(x, 0, 255).astype(np.uint8)
+
+
 def mixc(img, col, a):
     a = max(0.0, min(1.0, a))
     if a <= .003:
@@ -323,7 +333,7 @@ def isolate(img, c, a):
 
 FX = {
     # on the hit
-    'flash': lambda i, c, a: mixc(i, 255, .95 * a * decay(c.h, 15)),
+    'flash': lambda i, c, a: burst(i, min(1, a) * decay(c.h, 15)),
     'blackout': lambda i, c, a: mixc(i, 0, a * (1 if -.09 < c.h < 0 else 0)),
     'invert': lambda i, c, a: cv2.bitwise_not(i) if 0 <= c.h < .07 * a else i,
     'strobe': lambda i, c, a: mixc(i, 255 if int(c.h * 15) % 2 == 0 else 0, .85 * a) if 0 <= c.h < .30 else i,
@@ -340,7 +350,7 @@ FX = {
     'ink': ink, 'halftone': halftone, 'neon': neon, 'echo': echo, 'mirror': mirror, 'tile': tile, 'panels': panels,
     'thermal': thermal, 'glow': glow, 'isolate': isolate, 'burn': burn,
     'bw': lambda i, c, a: cv2.addWeighted(i, 1 - a, gray3(i), a, 0),
-    'beatflash': lambda i, c, a: mixc(i, 255, .22 * a * decay(c.b, 16)),
+    'beatflash': lambda i, c, a: burst(i, .22 * a * decay(c.b, 16)),
     'fade-in': lambda i, c, a: mixc(i, 0, 1 - ease(c.u / (.5 * a))),
     'fade-out': lambda i, c, a: mixc(i, 0, ease(1 - (c.d - c.u) / (.5 * a))),
     # textures, for the whole edit

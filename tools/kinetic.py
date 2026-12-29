@@ -142,7 +142,7 @@ def draw(img, tl, c, mask=None):
         return paste(im, lay, x, y, sc, al, r, hold)
 
     if st == 'slam':
-        lay = layer(text, role, base * (1.35 if hold is not None else 1), col, 0, False, 0, int(W * (.98 if hold is not None else .88)))
+        lay = layer(text, role, base * (1.35 if hold is not None else 1), col, 0, False, 0, int(W * (.92 if hold is not None else .88)))
         sc = 1 + 1.1 * np.exp(-u * 26) + .05 * u
         if u < .10:                                       # smear on the way in
             for k in (1.28, 1.14):
