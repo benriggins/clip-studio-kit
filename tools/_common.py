@@ -8,6 +8,16 @@ import subprocess
 import sys
 from pathlib import Path
 
+
+def utf8():
+    """Windows may read and print text in an old code page, which breaks on ✓ and accents. Start again in UTF-8, once."""
+    if os.name == 'nt' and not sys.flags.utf8_mode and sys.argv[0] not in ('', '-c', '-m'):
+        os.environ['PYTHONUTF8'] = '1'                 # tools started by this one inherit it
+        sys.exit(subprocess.run([sys.executable, *sys.argv]).returncode)
+
+
+utf8()
+
 ROOT = Path(__file__).resolve().parent.parent          # the kit folder
 STUDIO = ROOT / 'my-studio'                     # the user's own brand, style and SOPs (their own git repo)
 BRAND_FILE = STUDIO / 'brand.json'
@@ -84,6 +94,11 @@ def brand():
     if os.environ.get('CLIP_BRAND_OVERRIDE'):
         b = _merge(b, json.loads(os.environ['CLIP_BRAND_OVERRIDE']))
     return b
+
+
+def brand_or_empty():
+    """The brand profile, or {} before the interview (tools that work without one use sensible defaults)."""
+    return brand() if BRAND_FILE.exists() else {}
 
 
 def to_sec(t):

@@ -36,13 +36,15 @@ def main():
               'Mac: brew install ffmpeg-full · Windows: winget install Gyan.FFmpeg · Linux: apt install ffmpeg')
     except SystemExit:
         check('ffmpeg', False, 'run the setup script')
-    try:
-        from cleantake import dfn_path
-        check('noise + background remover (DeepFilterNet)', subprocess.run(
-            [str(dfn_path()), '--version'], capture_output=True).returncode == 0, 'run tools/cleantake.py once: it downloads it')
-    except SystemExit:
-        check('noise + background remover (DeepFilterNet)', False,
-              'not available for this computer: see tools/cleantake.py for the download')
+    from cleantake import dfn_path, dfn_ready
+    if dfn_ready():
+        try:
+            works = subprocess.run([str(dfn_path()), '--version'], capture_output=True).returncode == 0
+        except (SystemExit, OSError):
+            works = False
+        check('noise + background remover (DeepFilterNet)', works, 'run tools/cleantake.py once: it downloads it')
+    else:
+        print('· noise remover: using the built-in one (the stronger DeepFilterNet is set up for Apple Silicon Macs)')
     try:
         from carousel import chrome
         check(f'Chrome for carousel slides ({chrome()})', True)
@@ -52,6 +54,11 @@ def main():
     check('Node.js / npx (animations)', npx, 'Mac: brew install node · Windows: winget install OpenJS.NodeJS.LTS')
     check('GSAP for graphics', (ROOT / 'graphics' / 'node_modules' / 'gsap' / 'dist' / 'gsap.min.js').exists(),
           'cd graphics && npm install')
+    r = subprocess.run([sys.executable, '-c', 'import sys; sys.path.insert(0, "tools"); import hype, sound, reference, numpy as np; '
+                        'import subject; subject.mask(np.zeros((64, 36, 3), np.uint8))'], cwd=ROOT, capture_output=True, text=True)
+    check('hype engine (beats, effects, person cut-out)', r.returncode == 0,
+          (r.stderr.strip().splitlines() or ['run the setup script again'])[-1])
+    print('· 3D shots: ' + ('ready' if (ROOT / '.venv-3d').exists() else 'not installed (optional: tools/scene3d.py setup)'))
     check('caption + graphics fonts', any(FONTS.glob('*.ttf')), '.venv python tools/fetch_fonts.py')
     if BRAND_FILE.exists():
         b = json.loads(BRAND_FILE.read_text())

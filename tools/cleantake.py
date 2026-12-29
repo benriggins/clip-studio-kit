@@ -29,6 +29,11 @@ def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
+def dfn_ready():
+    """True when the strong noise remover is here, or can be downloaded for this computer."""
+    return (ROOT / 'bin' / 'deep-filter').exists() or (platform.system(), platform.machine()) in DFN_URLS
+
+
 def dfn_path():
     p = ROOT / 'bin' / 'deep-filter'
     if p.exists():
@@ -108,9 +113,15 @@ def clean(src, out, atten=None, target=-16.0, eq=True, wav_only=False):
         if r.returncode:
             die(f'could not read the audio of {src.name}: ' + r.stderr[-300:])
         dn = td / 'dfn'; dn.mkdir()
-        cmd = [str(dfn_path()), '-o', str(dn), str(raw)]
-        if atten is not None:
-            cmd[1:1] = ['-a', str(atten)]
+        if dfn_ready():
+            cmd = [str(dfn_path()), '-o', str(dn), str(raw)]
+            if atten is not None:
+                cmd[1:1] = ['-a', str(atten)]
+        else:                                    # Windows, Linux, Intel Macs: ffmpeg's own noise reduction, gentler
+            print('  using the built-in noise reduction: good on hum and hiss, weaker on background voices')
+            floor = max(-80, min(-20, stats(raw)['noise'] + 3))
+            cmd = [ff, '-y', '-v', 'error', '-i', str(raw), '-af', f'afftdn=nr={min(atten or 18, 40)}:nf={floor:.0f}',
+                   '-c:a', 'pcm_f32le', str(dn / 'raw.wav')]
         r = run(cmd)
         if r.returncode or not (dn / 'raw.wav').exists():
             die('noise removal failed: ' + (r.stderr or r.stdout)[-300:])

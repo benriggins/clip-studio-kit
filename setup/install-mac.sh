@@ -25,7 +25,8 @@ step "Fonts (free Google Fonts)"
 .venv/bin/python tools/fetch_fonts.py
 
 step "Transcription model (downloads once, about 480 MB)"
-.venv/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='auto', compute_type='int8'); print('model ready')"
+.venv/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='auto', compute_type='int8'); print('model ready')" \
+  || echo "the transcription model will download the first time it is needed (only for talking videos)"
 
 step "HyperFrames renderer (downloads once)"
 npx --yes hyperframes@0.8.34 --version >/dev/null 2>&1 && echo "hyperframes ready" || echo "hyperframes will download on first use"

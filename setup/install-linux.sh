@@ -10,5 +10,6 @@ export PATH="$HOME/.local/bin:$PATH"
 uv pip install --python .venv/bin/python -q -r setup/requirements.txt
 (cd graphics && npm install --silent --no-audit --no-fund)
 .venv/bin/python tools/fetch_fonts.py
-.venv/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='auto', compute_type='int8'); print('model ready')"
+.venv/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='auto', compute_type='int8'); print('model ready')" \
+  || echo "the transcription model will download the first time it is needed (only for talking videos)"
 .venv/bin/python tools/doctor.py
