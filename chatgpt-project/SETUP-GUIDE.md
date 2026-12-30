@@ -11,7 +11,7 @@ In ChatGPT (web or desktop app), find **Projects** in the left sidebar → **New
 Open the project → **Instructions** (sometimes under the project's ⋯ menu or settings) → paste. Claude Code has
 already copied the text to your clipboard. It's the contents of `PROJECT-INSTRUCTIONS.txt`. Save.
 
-### Step 3: add the seven files
+### Step 3: add the ten files
 Click **Add files** (or drag them in). Claude Code opens this folder for you. Add all ten:
 
 | File | What it teaches ChatGPT |

@@ -4,7 +4,8 @@ projects/*
 inbox/*
 !inbox/README.md
 # installed on each computer by setup
-.venv/
+.venv
+.venv-3d
 graphics/node_modules/
 fonts/*.ttf
 fonts/*.otf

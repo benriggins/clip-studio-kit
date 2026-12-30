@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from _common import BRAND_FILE, FONTS  # noqa: E402
 
-BASE = 'https://github.com/google/fonts/raw/main/'
+BASES = ('https://github.com/google/fonts/raw/main/', 'https://raw.githubusercontent.com/google/fonts/main/')
 DEFAULTS = ['ofl/anton/Anton-Regular.ttf',                 # captions: condensed, heavy, very readable on phones
             'ofl/dmserifdisplay/DMSerifDisplay-Regular.ttf',  # explainer headlines
             'ofl/dmserifdisplay/DMSerifDisplay-Italic.ttf',
@@ -27,9 +27,14 @@ def fetch(path):
     dest = FONTS / Path(path).name
     if dest.exists() and dest.stat().st_size > 10000:
         return dest
-    url = BASE + urllib.parse.quote(path, safe='/')
-    with urllib.request.urlopen(url, timeout=60) as r:
-        dest.write_bytes(r.read())
+    for i, base in enumerate(BASES):              # the second address helps on networks that block the first
+        try:
+            with urllib.request.urlopen(base + urllib.parse.quote(path, safe='/'), timeout=60) as r:
+                dest.write_bytes(r.read())
+            break
+        except OSError:
+            if i == len(BASES) - 1:
+                raise
     print(f'  font {dest.name}')
     return dest
 

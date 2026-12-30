@@ -1,5 +1,15 @@
 # What's new in Clip Studio
 
+## 2026-12-29: any kind of video, and it hits a lot harder
+- **Hype edits** for gym, sports, cars, events, travel, products and before/afters: your clips cut to a song, with the impact of every shot on the beat, speed ramps, smooth slow motion, cut-outs, effects and big moving type.
+- **13 looks** to start from, and Claude Code writes new effects and looks when you want something else.
+- **"Make it like this":** send a video you love. It measures the pace and light and edits yours to match.
+- **Music help:** make an original beat, find a track you may use, or cut to a song you add in the app. No ripping.
+- **New questions at setup:** what you want to make, references, what you like and what you never want to see. The Style Lab cuts your own clips several ways, with Love / OK / Never buttons.
+- **3D titles and scenes** (optional Blender download), such as metal words slamming down on the beat.
+- Setup no longer stops on Windows, Linux and Intel Macs over the voice cleaner: they use a built-in one.
+- ChatGPT is now only needed for talking videos. Your brand, style and projects are untouched by this update.
+
 ## 2026-10-26: LinkedIn video and document carousels
 - LinkedIn videos are cinematic teaching videos, a little over 60 seconds: vertical footage plays whole in a
   gold-edged card (never zoomed into the face), with teaching slides and motion on the rest of the 16:9 screen and

@@ -1,0 +1,563 @@
+{
+ "dark-iron": {
+  "about": "Moody, crushed blacks, almost no colour. Slow strain, then the lockout stops dead as a cut-out.",
+  "for": ["gym", "powerlifting", "boxing", "comeback"],
+  "music": ["phonk", "trap", "hardstyle"],
+  "seconds": 18,
+  "drop_at": 0.32,
+  "hook": true,
+  "cuts": {
+   "hook": 2,
+   "intro": 4,
+   "drop": [2, 2, 1, 1, 2],
+   "outro": 4
+  },
+  "curves": {
+   "hook": ["ramp"],
+   "intro": ["slow", "glide"],
+   "drop": ["velocity", "snap", "ramp"],
+   "outro": ["ramp"],
+   "break": ["slow"]
+  },
+  "drop_curve": "freeze",
+  "drop_fx": ["cutout", "punch:0.7", "shake", "flash"],
+  "hits": {
+   "drop": [
+    ["punch", "shake", "flash:0.6"],
+    ["punch:0.8", "rgb"],
+    ["shake:1.3", "radial", "flash:0.5"],
+    ["punch", "bw-hit"],
+    ["glow-hit", "shake"]
+   ]
+  },
+  "moves": {
+   "intro": ["push", "rumble:0.6"],
+   "build": ["push:1.2", "rumble"],
+   "hook": ["rumble"],
+   "drop": ["pulse"],
+   "outro": ["push:0.6", "rumble"],
+   "break": ["push"]
+  },
+  "cut_in": {
+   "drop": ["cut", "cut", "whip-in", "cut", "zoom-in"],
+   "outro": ["slam-in"]
+  },
+  "grade": "iron",
+  "texture": ["vignette", "grain:0.8"],
+  "titles": ["slam", "stack", "tag"],
+  "behind": true,
+  "sfx": "hard",
+  "natural_db": -7
+ },
+ "phonk-red": {
+  "about": "Velocity surges on every beat, red hits, strobe, colour split. The loudest one.",
+  "for": ["gym", "cars", "combat sports"],
+  "music": ["phonk", "hardstyle"],
+  "seconds": 15,
+  "drop_at": 0.28,
+  "hook": true,
+  "cuts": {
+   "hook": 2,
+   "intro": 4,
+   "drop": [1, 1, 2, 1, 1, 2],
+   "outro": 4
+  },
+  "curves": {
+   "hook": ["ramp"],
+   "intro": ["velocity"],
+   "drop": ["velocity", "snap", "velocity", "stutter"],
+   "outro": ["velocity"],
+   "break": ["slow"]
+  },
+  "drop_curve": "ramp",
+  "drop_fx": ["strobe", "shake:1.5", "punch:1.2", "red-hit"],
+  "hits": {
+   "drop": [
+    ["red-hit", "punch", "shake"],
+    ["rgb:1.4", "punch"],
+    ["neon-hit", "shake"],
+    ["invert", "shake:1.2", "rgb"],
+    ["ink-hit", "punch"]
+   ]
+  },
+  "moves": {
+   "intro": ["pulse", "push"],
+   "build": ["push:1.4", "rumble:1.5"],
+   "hook": ["rumble"],
+   "drop": ["pulse:1.3", "stomp:0.6"],
+   "outro": ["pulse"],
+   "break": ["push"]
+  },
+  "cut_in": {
+   "drop": ["cut", "whip-in", "cut", "spin-in", "cut", "zoom-in"],
+   "outro": ["slam-in"]
+  },
+  "grade": "blood",
+  "texture": ["vignette", "grain"],
+  "titles": ["stack", "slam", "words"],
+  "behind": false,
+  "sfx": "hard",
+  "natural_db": -9
+ },
+ "raw": {
+  "about": "Hard cuts, real speed, the clank of the plates up front. No gloss, no tricks.",
+  "for": ["gym", "day in the life", "documentary", "boxing"],
+  "music": ["boombap", "trap"],
+  "seconds": 22,
+  "drop_at": 0.25,
+  "hook": false,
+  "cuts": {
+   "intro": 4,
+   "drop": [2, 4, 2, 2],
+   "outro": 4
+  },
+  "curves": {
+   "intro": ["real"],
+   "drop": ["real", "snap"],
+   "outro": ["real"]
+  },
+  "drop_curve": "real",
+  "drop_fx": ["shake:0.8"],
+  "hits": {
+   "drop": [
+    ["shake:0.7"],
+    [],
+    ["punch:0.4"],
+    []
+   ]
+  },
+  "moves": {
+   "all": ["handheld"]
+  },
+  "cut_in": {},
+  "grade": "bleach",
+  "texture": ["grain:1.3"],
+  "titles": ["tag", "type"],
+  "sfx": "none",
+  "natural_db": -1
+ },
+ "comic": {
+  "about": "Every big hit freezes into ink and halftone with a clean outline. Graphic, loud, fun.",
+  "for": ["gym", "sports", "dance", "streetwear"],
+  "music": ["trap", "drill", "phonk"],
+  "seconds": 16,
+  "drop_at": 0.3,
+  "hook": true,
+  "cuts": {
+   "hook": 2,
+   "intro": 4,
+   "drop": [2, 1, 1, 2],
+   "outro": 4
+  },
+  "curves": {
+   "hook": ["ramp"],
+   "intro": ["glide"],
+   "drop": ["freeze", "snap", "velocity", "freeze"],
+   "outro": ["freeze"]
+  },
+  "drop_curve": "freeze",
+  "drop_fx": ["cutout", "punch", "flash:0.7"],
+  "hits": {
+   "drop": [
+    ["cutout", "punch:0.6"],
+    ["ink-hit", "shake"],
+    ["ink-hit", "punch"],
+    ["cutout", "shake:0.6"]
+   ],
+   "outro": [
+    ["cutout", "punch:0.6"]
+   ]
+  },
+  "moves": {
+   "intro": ["push"],
+   "build": ["push", "rumble"],
+   "drop": ["pulse:0.5"],
+   "outro": ["push:0.4"]
+  },
+  "cut_in": {
+   "drop": ["cut", "whip-in", "cut", "cut"]
+  },
+  "grade": "punchy",
+  "texture": [],
+  "titles": ["stack", "slam", "tally"],
+  "behind": false,
+  "sfx": "light",
+  "natural_db": -9
+ },
+ "golden-era": {
+  "about": "A 90s camcorder in an old iron gym: tape wobble, warm colour, slow hero shots.",
+  "for": ["gym", "bodybuilding", "skate", "throwback"],
+  "music": ["boombap", "lofi"],
+  "seconds": 24,
+  "drop_at": 0.25,
+  "hook": false,
+  "cuts": {
+   "intro": 8,
+   "drop": [4, 2, 2, 4],
+   "outro": 8
+  },
+  "curves": {
+   "intro": ["slow"],
+   "drop": ["real", "slow", "snap", "glide"],
+   "outro": ["slow"]
+  },
+  "drop_curve": "glide",
+  "drop_fx": ["punch:0.4"],
+  "hits": {
+   "drop": [
+    [],
+    ["punch:0.4"],
+    ["glitch:0.5"],
+    []
+   ]
+  },
+  "moves": {
+   "all": ["handheld:1.2"],
+   "intro": ["push", "handheld"]
+  },
+  "cut_in": {
+   "drop": ["cut", "cut", "burn", "cut"]
+  },
+  "grade": "tape",
+  "texture": ["vhs", "vignette:0.7"],
+  "titles": ["type", "tag"],
+  "sfx": "none",
+  "natural_db": -6
+ },
+ "film-lift": {
+  "about": "Letterboxed, graded like a feature film. Long slow lifts, low brass, few words.",
+  "for": ["gym", "comeback", "sports film", "brand film"],
+  "music": ["cinematic", "ambient"],
+  "seconds": 30,
+  "drop_at": 0.35,
+  "hook": false,
+  "fps": 24,
+  "cuts": {
+   "intro": 4,
+   "drop": [4, 2, 2],
+   "outro": 4
+  },
+  "curves": {
+   "intro": ["slow"],
+   "drop": ["ramp", "slow", "glide"],
+   "outro": ["slow"]
+  },
+  "drop_curve": "ramp",
+  "drop_fx": ["shake:0.8", "glow-hit", "flash:0.35"],
+  "hits": {
+   "drop": [
+    ["glow-hit", "shake:0.6"],
+    ["punch:0.4"],
+    []
+   ]
+  },
+  "moves": {
+   "all": ["push:0.8"],
+   "build": ["push", "rumble"]
+  },
+  "cut_in": {
+   "intro": ["fade-in"],
+   "drop": ["cut"]
+  },
+  "grade": "teal",
+  "texture": ["vignette", "grain:0.6", "dust:0.4"],
+  "letterbox": 2.0,
+  "titles": ["wide", "tag"],
+  "font": "display",
+  "sfx": "light",
+  "natural_db": -8
+ },
+ "game-day": {
+  "about": "Bright, broadcast-fast: whips between plays, speed ramps into contact, crowd noise kept.",
+  "for": ["sports", "team", "highlights", "school"],
+  "music": ["trap", "dnb", "hardstyle"],
+  "seconds": 20,
+  "drop_at": 0.25,
+  "hook": true,
+  "cuts": {
+   "hook": 2,
+   "intro": 4,
+   "drop": [2, 2, 1, 1, 4],
+   "outro": 4
+  },
+  "curves": {
+   "hook": ["ramp"],
+   "intro": ["glide"],
+   "drop": ["ramp", "snap", "fast", "velocity", "ramp"],
+   "outro": ["ramp"]
+  },
+  "drop_curve": "ramp",
+  "drop_fx": ["flash", "shake", "punch"],
+  "hits": {
+   "drop": [
+    ["punch", "flash:0.5"],
+    ["shake", "radial"],
+    ["rgb"],
+    ["punch:0.7"]
+   ]
+  },
+  "moves": {
+   "intro": ["push"],
+   "build": ["push", "rumble"],
+   "drop": ["pulse:0.6"],
+   "outro": ["push"]
+  },
+  "cut_in": {
+   "drop": ["whip-in", "cut", "whip-in", "zoom-in"],
+   "outro": ["zoom-in"]
+  },
+  "grade": "punchy",
+  "texture": ["vignette:0.6"],
+  "titles": ["slam", "count", "tag"],
+  "behind": true,
+  "sfx": "hard",
+  "natural_db": -5
+ },
+ "night-drive": {
+  "about": "Neon and wet streets: glowing outlines, ghost trails, a slow roll into the drop.",
+  "for": ["cars", "motorbikes", "city", "nightlife"],
+  "music": ["phonk", "techno", "dnb"],
+  "seconds": 20,
+  "drop_at": 0.3,
+  "hook": false,
+  "cuts": {
+   "intro": 4,
+   "drop": [2, 2, 4, 1, 1],
+   "outro": 4
+  },
+  "curves": {
+   "intro": ["slow", "glide"],
+   "drop": ["velocity", "ramp", "velocity", "snap"],
+   "outro": ["slow"]
+  },
+  "drop_curve": "ramp",
+  "drop_fx": ["neon-hit:1.2", "shake:0.7", "flash:0.5"],
+  "hits": {
+   "drop": [
+    ["neon-hit", "echo:0.8"],
+    ["punch", "rgb"],
+    ["echo", "glow-hit"],
+    ["invert", "rgb"]
+   ]
+  },
+  "moves": {
+   "intro": ["drift"],
+   "build": ["push", "rumble:0.6"],
+   "drop": ["pulse", "drift"],
+   "outro": ["pull"]
+  },
+  "cut_in": {
+   "drop": ["whip-in", "cut", "zoom-in", "cut"]
+  },
+  "grade": "night",
+  "texture": ["glow:0.5", "vignette", "grain:0.5"],
+  "titles": ["stack", "type"],
+  "sfx": "light",
+  "natural_db": -8
+ },
+ "wander": {
+  "about": "Travel and daily life: warm light leaks, breathing camera, cuts that sway with the groove.",
+  "for": ["travel", "lifestyle", "food", "day in the life", "family"],
+  "music": ["house", "afro", "lofi"],
+  "seconds": 24,
+  "drop_at": 0.25,
+  "hook": false,
+  "cuts": {
+   "intro": 4,
+   "drop": [2, 2, 4, 2],
+   "outro": 4
+  },
+  "curves": {
+   "intro": ["slow"],
+   "drop": ["glide", "real", "snap"],
+   "outro": ["slow"]
+  },
+  "drop_curve": "glide",
+  "drop_fx": ["burn"],
+  "hits": {
+   "drop": [
+    [],
+    ["punch:0.3"],
+    ["burn"]
+   ]
+  },
+  "moves": {
+   "all": ["handheld", "push:0.6"]
+  },
+  "cut_in": {
+   "drop": ["cut", "whip-in:0.8", "burn", "cut", "zoom-in:0.7"]
+  },
+  "grade": "gold",
+  "texture": ["grain:0.5"],
+  "titles": ["wide", "tag"],
+  "font": "display",
+  "sfx": "none",
+  "natural_db": -10
+ },
+ "clean-cut": {
+  "about": "Product and brand: crisp, bright, precise. Snaps on the beat and nothing extra.",
+  "for": ["product", "fashion", "real estate", "brand", "before and after"],
+  "music": ["house", "uplift"],
+  "seconds": 18,
+  "drop_at": 0.25,
+  "hook": false,
+  "cuts": {
+   "intro": 4,
+   "drop": [2, 2, 2, 4],
+   "outro": 4
+  },
+  "curves": {
+   "intro": ["glide"],
+   "drop": ["snap", "glide"],
+   "outro": ["slow"]
+  },
+  "drop_curve": "snap",
+  "drop_fx": ["punch:0.5"],
+  "hits": {
+   "drop": [
+    ["punch:0.4"],
+    []
+   ]
+  },
+  "moves": {
+   "all": ["push:0.7"],
+   "drop": ["push:0.6"]
+  },
+  "cut_in": {
+   "drop": ["cut", "zoom-in:0.6", "cut", "whip-in:0.7"]
+  },
+  "grade": "clean",
+  "texture": [],
+  "titles": ["wide", "tag", "count"],
+  "font": "display",
+  "sfx": "none",
+  "natural_db": null
+ },
+ "after-dark": {
+  "about": "Events, clubs and concerts: strobes, mirrors, picture grids, everything on the kick.",
+  "for": ["event", "party", "concert", "dance"],
+  "music": ["techno", "house", "hardstyle"],
+  "seconds": 20,
+  "drop_at": 0.3,
+  "hook": true,
+  "cuts": {
+   "hook": 2,
+   "intro": 4,
+   "drop": [1, 1, 2, 1, 1, 2],
+   "outro": 4
+  },
+  "curves": {
+   "hook": ["velocity"],
+   "intro": ["slow"],
+   "drop": ["velocity", "real", "snap", "stutter"],
+   "outro": ["slow"]
+  },
+  "drop_curve": "velocity",
+  "drop_fx": ["strobe", "shake"],
+  "hits": {
+   "drop": [
+    ["mirror", "flash:0.5"],
+    ["rgb", "punch"],
+    ["tile"],
+    ["echo"],
+    ["panels"],
+    ["invert", "rgb"]
+   ]
+  },
+  "moves": {
+   "intro": ["drift"],
+   "build": ["push:1.3", "rumble"],
+   "drop": ["pulse:1.2"],
+   "outro": ["pull"]
+  },
+  "cut_in": {
+   "drop": ["cut", "cut", "spin-in"]
+  },
+  "grade": "night",
+  "texture": ["glow:0.4", "grain:0.4"],
+  "titles": ["words", "stack"],
+  "sfx": "light",
+  "natural_db": -10
+ },
+ "glitch": {
+  "about": "Gaming and tech: datamosh tears, digital blocks, hard zooms.",
+  "for": ["gaming", "tech", "esports", "anime"],
+  "music": ["dnb", "trap", "techno"],
+  "seconds": 18,
+  "drop_at": 0.28,
+  "hook": true,
+  "cuts": {
+   "hook": 2,
+   "intro": 4,
+   "drop": [2, 1, 1, 2],
+   "outro": 4
+  },
+  "curves": {
+   "hook": ["ramp"],
+   "intro": ["real"],
+   "drop": ["snap", "velocity", "stutter", "ramp"],
+   "outro": ["ramp"]
+  },
+  "drop_curve": "ramp",
+  "drop_fx": ["glitch:1.4", "flash:0.6", "shake"],
+  "hits": {
+   "drop": [
+    ["glitch", "punch"],
+    ["rgb:1.5", "shake"],
+    ["glitch:0.7"],
+    ["invert", "glitch"]
+   ]
+  },
+  "moves": {
+   "intro": ["push"],
+   "build": ["push", "rumble"],
+   "drop": ["pulse"]
+  },
+  "cut_in": {
+   "drop": ["zoom-in", "cut", "cut", "spin-in"]
+  },
+  "grade": "punchy",
+  "texture": ["vignette:0.6"],
+  "titles": ["words", "type", "slam"],
+  "sfx": "hard",
+  "natural_db": -6
+ },
+ "soft-film": {
+  "about": "Weddings, family, faith and quiet stories: long takes, film warmth, no hits at all.",
+  "for": ["wedding", "family", "ministry", "testimony", "memory"],
+  "music": ["ambient", "uplift", "cinematic"],
+  "seconds": 30,
+  "drop_at": 0.3,
+  "hook": false,
+  "fps": 24,
+  "cuts": {
+   "intro": 4,
+   "drop": [4, 4, 8],
+   "outro": 4
+  },
+  "curves": {
+   "intro": ["slow"],
+   "drop": ["slow", "real"],
+   "outro": ["slow"]
+  },
+  "drop_curve": "slow",
+  "drop_fx": [],
+  "hits": {
+   "drop": [
+    []
+   ]
+  },
+  "moves": {
+   "all": ["handheld:0.7", "push:0.5"]
+  },
+  "cut_in": {
+   "drop": ["cut", "burn:0.7"]
+  },
+  "grade": "film",
+  "texture": ["grain:0.5", "dust:0.3"],
+  "titles": ["wide", "tag"],
+  "font": "display",
+  "sfx": "none",
+  "natural_db": -12
+ }
+}

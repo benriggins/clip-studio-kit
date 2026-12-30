@@ -5,6 +5,23 @@ came from real feedback on real videos, so treat them as defaults for every new 
 `my-studio/MY-STYLE.md` can override any of them. Claude Code reads this file before every edit and has the final
 say on how each rule is applied.
 
+## 0. Which rules apply to which video
+These rules grew out of brand and teaching videos. Some of them are wrong for other work, so each video follows **one of
+three modes**. The mode comes from the video type (`styles/VIDEO-TYPES.md`); `MY-STYLE.md` can change any line.
+
+| | **Teach** (talking, explainers, LinkedIn, brand) | **Hype** (gym, sports, cars, events, gaming) | **Story** (travel, wedding, testimony, film) |
+|---|---|---|---|
+| Voice | always, for produced videos | optional; music and real sound can carry it | when there is one |
+| Drops, vocals, trailer swells | no | yes, if they have the right to the track | rarely |
+| Whooshes, hits, risers | no | yes, made by `sound.py`, one per big moment | no |
+| Camera shake, flashes, speed ramps | no | yes, on the hits | almost never |
+| Captions | every line | only for speech; big words are design | as needed |
+| Slow motion made from 30 fps | no | yes, to about half speed; check the frames | yes, same check |
+| Frame moves | locked crops | anything that serves the beat | slow and gentle |
+
+The rest holds for **every** mode: real words and numbers only, no footage shown twice, look at every clip before using it,
+the real logo file, −14 LUFS, and QC before delivery.
+
 ## 1. Footage and images
 - **Design first, generate when it earns it (2026-10-26).** Use as much code-built design, motion and animation as
   possible: it is free and on brand. Generated images and video are welcome, but only where they add something
@@ -31,7 +48,8 @@ say on how each rule is applied.
 - **The logo is always the real file** (SVG or PNG from the brand), never generated or retyped.
 
 ## 2. Voice
-- Produced videos always have a voiceover. Music alone isn't a video.
+- Teaching and brand videos made from scratch always have a voiceover: there, music alone isn't a video. (Hype and story
+  edits are different, §0.)
 - Every brand gets **one saved voice** (ElevenLabs, auditioned once, then kept in `brand.json voice`). Choose it
   from a short brief (gender, energy, register) and a few labelled samples the user listens to.
 - **Pronunciation is checked on every video.** Transcribe every voice line back with Whisper and compare. Fix
@@ -43,6 +61,8 @@ say on how each rule is applied.
 - Natural pace wins over the target length. A 65-second plan that needs 75 seconds to sound human runs 75 seconds.
 
 ## 3. Music and sound
+*Teach mode. For hype and story edits, §0 and `styles/AUDIO-GUIDE.md` decide.*
+- **Every mode: only music the user has the right to use,** with its paperwork in `my-studio/music/library.json`.
 - **No stock whooshes, hits or risers**, and no sound on slide entrances. They sound cheap. Keep `sfx` empty and
   graphics `sfx: false` unless the user asks for one.
 - Generate a **fresh music bed per video** from the brand's palette (`brand.json music.palette`), and give the
@@ -90,6 +110,7 @@ say on how each rule is applied.
 - Look at the frames of every rendered slide before placing it.
 
 ## 7. Editing
+*Teach mode. For hype edits read `styles/HYPE-EDITING.md`.*
 - Mostly hard cuts. Fade into and out of slides and photos; whips and flashes only on a real energy change.
 - Grade every clip with the brand grade so AI clips and real photos match. Keep the grain light (heavy grain
   bloats the file).
@@ -117,6 +138,13 @@ say on how each rule is applied.
 - Masthead is the page count only (no name on top). Alt text on every slide. No emojis on art. Don't promote a
   resource that doesn't exist yet.
 - Faces sit centred in their frame; use a frame where the speaker looks at the camera, never mid-blink.
+
+## 8c. Hype edits
+- The impact lands on the beat, not just the cut. Prove it: `hype.py check` on the finished file.
+- One hero moment, on the drop. Every trick once or twice.
+- Weights, reps, times, scores and names only from the user. Never reshape a body, never fake a lift.
+- No more than three flashes in any second. Offer a version without flashing for a venue or a general audience.
+- Deliver two files: with music, and without it (for adding the song in the app). Say which to post where.
 
 ## 9. When the user gives new feedback
 Decide whether it's about **this brand** (put it in `my-studio/MY-STYLE.md` and `brand.json`) or about **taste
