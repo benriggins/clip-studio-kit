@@ -16,7 +16,8 @@ changes curves, effects and titles, and renders again.
 
 hype.json
   shots[]   src, at / dur (edit seconds), peak (the second in the SOURCE where the action lands), hit (edit seconds after
-            the cut where that peak lands: put it on a beat), curve, moves [], fx [], focus [x, y], fit (crop | blur)
+            the cut where that peak lands: put it on a beat), curve, moves [], fx [], focus [x, y] (0 to 1: which part to keep),
+            zoom (1 = whole frame, 1.4 = a tighter crop), fit (crop | blur)
   curve     real · slow · fast · ramp (rush in, brake on the hit) · velocity (surges on every beat) · snap (fast, then
             settles) · freeze (stops dead on the hit) · rewind (hits, then runs back) · stutter · or your own list of
             [seconds from the hit, speed] points, e.g. [[-1, 0.4], [-0.1, 2.5], [0, 0.25], [0.8, 1.2]]
@@ -69,7 +70,7 @@ def color_filter(src):
     return ''
 
 
-def read(src, start, dur, w, h, fps, focus=(.5, .5), fit='crop', gray=False):
+def read(src, start, dur, w, h, fps, focus=(.5, .5), fit='crop', gray=False, zoom=1.0):
     """Frames of a span at a size, one at a time (nothing piles up in memory)."""
     import numpy as np
     fx, fy = focus
@@ -78,7 +79,8 @@ def read(src, start, dur, w, h, fps, focus=(.5, .5), fit='crop', gray=False):
                f'scale={w}:{h},eq=brightness=-0.12[bg];[b]scale={w}:{h}:force_original_aspect_ratio=decrease[fg];'
                f'[bg][fg]overlay=(W-w)/2:(H-h)/2')
     else:
-        geo = f'scale={w}:{h}:force_original_aspect_ratio=increase:flags=bicubic,crop={w}:{h}:(iw-ow)*{fx:.3f}:(ih-oh)*{fy:.3f}'
+        zw, zh = round(w * max(1, zoom)), round(h * max(1, zoom))
+        geo = f'scale={zw}:{zh}:force_original_aspect_ratio=increase:flags=bicubic,crop={w}:{h}:(iw-ow)*{fx:.3f}:(ih-oh)*{fy:.3f}'
     cmd = [ffmpeg(), '-v', 'error', '-ss', f'{max(0, start):.4f}', '-i', str(src), '-t', f'{dur:.4f}', '-an', '-filter_complex',
            f'[0:v]{color_filter(src) if not gray else ""}fps={fps:.4f},{geo},setsar=1,format={"gray" if gray else "rgb24"}[o]',
            '-map', '[o]', '-f', 'rawvideo', '-']
@@ -380,10 +382,14 @@ def plan(a):
             fx.append('fade-out')
         w, h = mm['size']
         fx0 = mm['focus']
-        focus = [round(min(1, max(0, (fx0[0] - .5) * (w / h) / max(.01, (w / h) - (W / H)) + .5)), 3) if w / h > W / H + .02 else .5,
-                 round(min(1, max(0, (fx0[1] - .5) * (h / w) / max(.01, (h / w) - (H / W)) + .5)), 3) if h / w > H / W + .02 else .5]
+        # the same clip again gets a tighter frame: reads as a second camera, and hides that it is one clip
+        seen_n = sum(x['clip'] == mm['clip'] for x in shots)
+        zoom = [1.0, 1.4, 1.0, 1.7][seen_n % 4] if K.get('punch_in', True) else 1.0
+        zoom = round(min(zoom, max(1.4 if zoom > 1 else 1.0, min(w, h) / min(W, H))), 2)       # 1.7 only when the file has the pixels
+        spare = (zoom * max(1, (w / h) / (W / H)), zoom * max(1, (h / w) / (H / W)))        # how much picture there is beyond the frame
+        focus = [round(min(1, max(0, (f * k - .5) / (k - 1))), 3) if k > 1.02 else .5 for f, k in zip(fx0, spare)]
         shots.append({'id': f'S{q + 1:02d}', 'section': 'drop' if sec == 'through' else sec, 'src': mm['src'], 'clip': mm['clip'], 'seconds': mm['len'], 'at': at,
-                      'dur': dur, 'peak': mm['t'], 'hit': round(hit, 4), 'curve': curve, 'moves': mv, 'fx': fx, 'focus': focus, 'fit': 'crop',
+                      'dur': dur, 'peak': mm['t'], 'hit': round(hit, 4), 'curve': curve, 'moves': mv, 'fx': fx, 'focus': focus, 'zoom': zoom, 'fit': 'crop',
                       'natural': mm['kind'] == 'impact'})
     total = round(T[n_beats], 4)
     sfx = []
@@ -492,7 +498,8 @@ class Footage:
         self.t0 = max(0, times.min() - .1)
         span = times.max() - self.t0 + .15
         self.f = [cv2.imencode('.jpg', f[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 95])[1]
-                  for f in read(s['src'], self.t0, span, W, H, self.fps, s.get('focus', (.5, .5)), s.get('fit', 'crop'))]
+                  for f in read(s['src'], self.t0, span, W, H, self.fps, s.get('focus', (.5, .5)), s.get('fit', 'crop'),
+                                zoom=s.get('zoom', 1.0))]
         if not self.f:
             die(f'could not read {s["src"]} at {self.t0:.2f}s')
         self.cache, self.flow = {}, {}

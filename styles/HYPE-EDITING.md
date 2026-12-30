@@ -26,6 +26,9 @@ For gym, sports, cars, events and anything cut to a beat. Read this before the f
 6. Watch the contact sheet with fresh eyes and ask: would this stop someone scrolling? What is the weakest shot? Replace it.
    Two or three rounds is normal.
 
+**Few clips?** `"zoom": 1.4` with `"focus": [0.5, 0.3]` turns one clip into two cameras: the whole lift, then hands, face or plates.
+The plan does this when a clip comes back; aim the focus yourself. Stay under 1.5 on 1080p files, 2 on 4K.
+
 ## Curves: how time moves
 | Curve | Feels like | Use it on |
 |---|---|---|
