@@ -22,7 +22,7 @@ hype.json
             settles) · freeze (stops dead on the hit) · rewind (hits, then runs back) · stutter · or your own list of
             [seconds from the hit, speed] points, e.g. [[-1, 0.4], [-0.1, 2.5], [0, 0.25], [0.8, 1.2]]
   moves/fx  names from fx.py, with an amount after a colon: "shake:1.4". Titles: see kinetic.py
-  grade, grade_amount, texture [], letterbox, song {file, start, gain_db}, natural_db (the clips' own sound at each hit;
+  letterbox: picture width over height, e.g. 2.0 wide, 0.8 in a tall video. grade, grade_amount, texture [], song {file, start, gain_db}, natural_db (the clips' own sound at each hit;
   null = off), sfx [{name, at, db}]
 """
 import argparse
@@ -372,8 +372,8 @@ def plan(a):
         tr = K.get('cut_in', {}).get(base) or []
         if q and tr and tr[c % len(tr)] != 'cut':
             t_in = tr[c % len(tr)]
-            (mv if t_in in movenames() else fx).append(t_in)
-            t_out = {'whip-in': 'whip-out', 'zoom-in': 'zoom-out'}.get(t_in)
+            (mv if t_in.split(':')[0] in movenames() else fx).append(t_in)
+            t_out = {'whip-in': 'whip-out', 'zoom-in': 'zoom-out'}.get(t_in.split(':')[0])
             if t_out and shots and shots[-1]['dur'] > .3:
                 shots[-1]['moves'].append(t_out)
         if q == 0 and sec == 'intro':
@@ -420,7 +420,7 @@ def plan(a):
     song = m.get('file')
     tl = {'id': a.name, 'look': look_name, 'canvas': {'width': W, 'height': H, 'fps': a.fps or K.get('fps', 30)}, 'bpm': m['bpm'], 'seconds': total,
           'song': {'file': song, 'start': round(t0, 4), 'gain_db': 0, 'beats': str(Path(a.song).resolve())}, 'beats': T, 'drop': T[lead] if lead else None,
-          'grade': K.get('grade', 'none'), 'grade_amount': K.get('grade_amount', 1), 'texture': K.get('texture', []), 'letterbox': K.get('letterbox', 0),
+          'grade': K.get('grade', 'none'), 'grade_amount': K.get('grade_amount', 1), 'texture': K.get('texture', []), 'letterbox': min(K.get('letterbox', 0), .8 if W < H else 9),
           'natural_db': K.get('natural_db', -8), 'shots': shots, 'titles': titles, 'sfx': sfx}
     out = d / a.name
     out.mkdir(parents=True, exist_ok=True)
